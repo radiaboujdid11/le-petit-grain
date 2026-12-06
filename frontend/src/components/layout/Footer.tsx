@@ -2,15 +2,17 @@
 // logo empilé + slogan, séparateur à grain, 3 colonnes séparées par des filets, copyright.
 
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import { BeanIcon } from "@/components/brand/BeanIcon";
 import { Logo } from "@/components/brand/Logo";
 import { shop } from "@/data/shop";
 import { Link } from "@/i18n/navigation";
+import { formatOpeningTime, groupOpeningHours, type Locale, weekdayName } from "@/lib/format";
+import { getShopInfo } from "@/lib/shop-info";
 import { navLinks } from "./nav-links";
 
-// Liens légaux (pages créées plus tard) ; « key » = texte traduit de la section « Footer »
+// Liens légaux ; « key » = texte traduit de la section « Footer »
 const legalLinks = [
   { href: "/legal", key: "legal" },
   { href: "/privacy", key: "privacy" },
@@ -35,15 +37,42 @@ async function Copyright() {
   );
 }
 
+// Horaires réglés dans l'admin (même source que la page Contact), jours identiques regroupés :
+// « Lundi – Vendredi · 07h30 – 20h00 ». Si l'API ne répond pas, on n'affiche rien ici.
+async function FooterHours() {
+  const locale = (await getLocale()) as Locale;
+  const t = await getTranslations("Contact");
+  let hours;
+  try {
+    hours = (await getShopInfo(locale)).hours;
+  } catch {
+    return null;
+  }
+  const day = (weekday: number) => {
+    const name = weekdayName(weekday, locale);
+    return name.charAt(0).toUpperCase() + name.slice(1);
+  };
+  return (
+    <ul className="mt-4 space-y-1 text-sm text-vanilla/80">
+      {groupOpeningHours(hours).map(({ first, last, hours: h }) => (
+        <li key={first} className="flex items-center justify-center gap-2">
+          <Clock className="h-4 w-4 shrink-0 text-cream" strokeWidth={1.5} aria-hidden="true" />
+          {first === last ? day(first) : `${day(first)} – ${day(last)}`} ·{" "}
+          {h.is_closed
+            ? t("closed")
+            : `${formatOpeningTime(h.open_time, locale)} – ${formatOpeningTime(h.close_time, locale)}`}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 const columnTitle = "mb-5 text-xs uppercase tracking-[0.25em] text-toffee";
 const footerLink = "text-sm text-vanilla/80 transition-colors duration-200 ease-brand hover:text-cream";
 
 export function Footer() {
   const t = useTranslations("Footer");
   const tNav = useTranslations("Nav");
-  const locale = useLocale();
-  // Heures : « 07h30 » en français, « 07:30 » en anglais
-  const formatHour = (hour: string) => (locale === "fr" ? hour.replace(":", "h") : hour);
 
   return (
     <footer className="mt-auto border-t border-caramel/30">
@@ -70,14 +99,7 @@ export function Footer() {
               <MapPin className="h-4 w-4 shrink-0 text-cream" strokeWidth={1.5} aria-hidden="true" />
               {shop.address.street}, {shop.address.city}
             </p>
-            <ul className="mt-4 space-y-1 text-sm text-vanilla/80">
-              {shop.hours.map((slot) => (
-                <li key={slot.daysKey} className="flex items-center justify-center gap-2">
-                  <Clock className="h-4 w-4 shrink-0 text-cream" strokeWidth={1.5} aria-hidden="true" />
-                  {t(slot.daysKey)} · {formatHour(slot.open)} – {formatHour(slot.close)}
-                </li>
-              ))}
-            </ul>
+            <FooterHours />
           </div>
 
           {/* Navigation et liens légaux */}

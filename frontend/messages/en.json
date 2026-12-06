@@ -46,9 +46,6 @@
     "soldOut": "Sold out today",
     "legendTitle": "Key"
   },
-  "Product": {
-    "addToCart": "Add {name} to cart"
-  },
   "DrinkBar": {
     "title": "Choose your coffee",
     "intro": "Iced or comforting, our drinks are made to order at the counter.",
@@ -67,8 +64,6 @@
     "explore": "Explore",
     "contact": "Contact",
     "footerNav": "Footer",
-    "weekdays": "Monday – Friday",
-    "weekend": "Saturday – Sunday",
     "legal": "Legal notice",
     "privacy": "Privacy",
     "terms": "Terms of sale",

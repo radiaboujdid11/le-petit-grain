@@ -60,6 +60,37 @@ export function addDays(isoDate: string, days: number): string {
   return date.toISOString().slice(0, 10);
 }
 
+// ---------------------------------------------------------------- Horaires d'ouverture
+
+// Horaires d'un jour de la semaine, tels que renvoyés par l'API (0 = lundi … 6 = dimanche)
+export type OpeningHours = { weekday: number; is_closed: boolean; open_time: string; close_time: string };
+
+// « lundi » / « Monday » (le 1er janvier 2024 était un lundi)
+export function weekdayName(weekday: number, locale: Locale): string {
+  return new Intl.DateTimeFormat(intlLocale(locale), { weekday: "long", timeZone: "UTC" }).format(
+    new Date(Date.UTC(2024, 0, 1 + weekday)),
+  );
+}
+
+// « 07:30:00 » → « 07h30 » (fr) / « 07:30 » (en)
+export function formatOpeningTime(time: string, locale: Locale): string {
+  const hhmm = time.slice(0, 5);
+  return locale === "fr" ? hhmm.replace(":", "h") : hhmm;
+}
+
+// Regroupe les jours qui se suivent avec les mêmes horaires :
+// lun–ven 07:30–20:00 et sam–dim 08:00–21:00 → 2 lignes au lieu de 7.
+export function groupOpeningHours(hours: OpeningHours[]) {
+  const key = (h: OpeningHours) => (h.is_closed ? "closed" : `${h.open_time}-${h.close_time}`);
+  const groups: { first: number; last: number; hours: OpeningHours }[] = [];
+  for (const h of [...hours].sort((a, b) => a.weekday - b.weekday)) {
+    const previous = groups.at(-1);
+    if (previous && previous.last === h.weekday - 1 && key(previous.hours) === key(h)) previous.last = h.weekday;
+    else groups.push({ first: h.weekday, last: h.weekday, hours: h });
+  }
+  return groups;
+}
+
 // Libellé d'un jour « AAAA-MM-JJ » : « sam. 28 nov. » / « Sat 28 Nov »
 export function formatShortDay(isoDate: string, locale: Locale): string {
   return new Intl.DateTimeFormat(intlLocale(locale), {

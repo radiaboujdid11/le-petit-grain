@@ -17,7 +17,8 @@ import { formatPrice, type Locale } from "@/lib/format";
 
 const INTERVAL_MS = 1500; // durée d'affichage de chaque boisson
 
-export function DrinkShowcase() {
+// prices : prix du menu réel (slug → centimes) ; une boisson absente est indisponible
+export function DrinkShowcase({ prices }: { prices: Record<string, number> }) {
   const t = useTranslations("DrinkBar");
   const locale = useLocale() as Locale; // « fr » ou « en »
   const reduceMotion = useReducedMotion();
@@ -27,6 +28,7 @@ export function DrinkShowcase() {
 
   const paused = userPaused || hovered || !!reduceMotion;
   const flavor = flavors[index];
+  const price = prices[flavor.productSlug] as number | undefined;
 
   // Défilement automatique : après INTERVAL_MS, on passe à la boisson suivante.
   // L'effet se relance à chaque changement d'index (ou de pause).
@@ -121,13 +123,13 @@ export function DrinkShowcase() {
       </div>
       <p className="mt-2 text-center text-sm text-vanilla/80">{flavor.tagline[locale]}</p>
 
-      {/* Prix + ajout au panier (branché au vrai panier en phase 4) */}
+      {/* Prix + ajout au panier */}
       <div className="mt-5 flex items-center gap-3">
-        <span className="font-medium text-cream">{formatPrice(flavor.priceCents, locale)}</span>
-        <AddToCartButton slug={flavor.productSlug} name={flavor.name[locale]} />
+        {price !== undefined && <span className="font-medium text-cream">{formatPrice(price, locale)}</span>}
+        <AddToCartButton slug={flavor.productSlug} name={flavor.name[locale]} disabled={price === undefined} />
       </div>
 
-      {/* Choix des boissons (deviendra la roue de médaillons) + bouton pause */}
+      {/* Choix des boissons + bouton pause */}
       <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
         {flavors.map((f, i) => (
           <button

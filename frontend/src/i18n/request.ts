@@ -3,6 +3,7 @@
 import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
 import { locale as rootLocale } from "next/root-params";
+import { SHOP_TIME_ZONE } from "@/lib/format";
 import { routing } from "./routing";
 
 export default getRequestConfig(async ({ locale: requested }) => {
@@ -13,7 +14,7 @@ export default getRequestConfig(async ({ locale: requested }) => {
 
   return {
     locale,
-    timeZone: "Africa/Casablanca", // fuseau de la boutique pour les dates et heures
+    timeZone: SHOP_TIME_ZONE, // fuseau de la boutique pour les dates et heures
     messages: (await import(`../../messages/${locale}.json`)).default,
   };
 });

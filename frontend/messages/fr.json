@@ -46,9 +46,6 @@
     "soldOut": "Épuisé aujourd'hui",
     "legendTitle": "Légende"
   },
-  "Product": {
-    "addToCart": "Ajouter {name} au panier"
-  },
   "DrinkBar": {
     "title": "Choisissez votre café",
     "intro": "Glacées ou réconfortantes, nos boissons sont préparées à la minute au comptoir.",
@@ -67,8 +64,6 @@
     "explore": "Explorer",
     "contact": "Contact",
     "footerNav": "Pied de page",
-    "weekdays": "Lundi – Vendredi",
-    "weekend": "Samedi – Dimanche",
     "legal": "Mentions légales",
     "privacy": "Confidentialité",
     "terms": "Conditions de vente",

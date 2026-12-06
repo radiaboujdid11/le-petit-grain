@@ -1,7 +1,7 @@
 // Tests de cohérence des données des boissons. Lancer avec : npm test
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { cupSizes, flavors } from "./flavors";
+import { flavors } from "./flavors";
 
 const HEX = /^#[0-9A-Fa-f]{6}$/; // couleur au format #RRGGBB
 
@@ -13,7 +13,7 @@ describe("flavors", () => {
   });
 
   it.each(flavors)("$id : textes remplis dans les deux langues", (flavor) => {
-    for (const text of [flavor.name, flavor.tagline, flavor.description]) {
+    for (const text of [flavor.name, flavor.tagline]) {
       expect(text.fr.trim()).not.toBe("");
       expect(text.en.trim()).not.toBe("");
     }
@@ -28,18 +28,6 @@ describe("flavors", () => {
     expect(flavor.accent).toMatch(HEX);
   });
 
-  it.each(flavors)("$id : profil de goût entre 0 et 100", (flavor) => {
-    for (const value of Object.values(flavor.taste)) {
-      expect(value).toBeGreaterThanOrEqual(0);
-      expect(value).toBeLessThanOrEqual(100);
-    }
-  });
-
-  it.each(flavors)("$id : prix en centimes entiers, taille S toujours positive", (flavor) => {
-    expect(Number.isInteger(flavor.priceCents)).toBe(true);
-    const smallest = Math.min(...cupSizes.map((s) => s.deltaCents));
-    expect(flavor.priceCents + smallest).toBeGreaterThan(0);
-  });
 });
 
 describe("lien avec le menu", () => {

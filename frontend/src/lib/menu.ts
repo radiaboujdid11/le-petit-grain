@@ -1,7 +1,7 @@
 // Données du menu pour les pages, MISES EN CACHE par Next.js.
 // Le menu change rarement : inutile d'interroger le backend à chaque visite.
 // - cacheLife("hours") : le cache est rafraîchi au plus toutes les heures
-// - cacheTag("menu") : l'admin pourra vider ce cache dès qu'un produit change (phase 6)
+// - cacheTag("menu") : vidé par l'admin dès qu'un produit change (Server Action refreshMenu)
 
 import { cacheLife, cacheTag } from "next/cache";
 import { fetchCategories, fetchProduct, fetchProducts, type ProductFilters } from "./api";

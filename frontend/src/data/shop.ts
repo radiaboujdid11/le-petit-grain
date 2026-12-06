@@ -1,6 +1,6 @@
-// Informations de la boutique (FICTIVES : Le Petit Grain est une marque inventée).
-// Utilisées par le pied de page et la page Contact.
-// En phase 6, les horaires viendront des réglages de l'admin (API).
+// Coordonnées de la boutique (FICTIVES : Le Petit Grain est une marque inventée).
+// Utilisées par le pied de page, la page Contact et le bouton WhatsApp.
+// Les horaires, eux, viennent de l'admin (API /shop/info).
 
 export const shop = {
   name: "Le Petit Grain",
@@ -11,11 +11,5 @@ export const shop = {
   socials: [
     { label: "Instagram", href: "https://instagram.com" },
     { label: "TikTok", href: "https://tiktok.com" },
-  ],
-  // Horaires d'ouverture (heure de Casablanca).
-  // « daysKey » renvoie au texte traduit (messages/*.json, section « Footer »).
-  hours: [
-    { daysKey: "weekdays", open: "07:30", close: "20:00" },
-    { daysKey: "weekend", open: "08:00", close: "21:00" },
   ],
 } as const;

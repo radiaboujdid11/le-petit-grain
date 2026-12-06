@@ -5,12 +5,12 @@
 
 ## 1. Vue d'ensemble
 
-| Partie | Technologies | Hébergement prévu |
+| Partie | Technologies | Hébergement |
 |---|---|---|
 | Frontend | Next.js (App Router) + TypeScript + Tailwind CSS + next-intl | Vercel |
-| Backend | FastAPI + Pydantic + SQLAlchemy (synchrone) + Alembic | Render ou Railway |
-| Base de données | PostgreSQL (Docker en local) | Neon ou Render (à trancher en phase 7) |
-| Images | Cloudinary | — |
+| Backend | FastAPI + Pydantic + SQLAlchemy (synchrone) + Alembic | Vercel (fonction Python) |
+| Base de données | PostgreSQL (Docker en local) | Neon |
+| Images | fichiers WebP dans `frontend/public/images` | Vercel |
 
 Monorepo : un seul dépôt Git contenant `frontend/` et `backend/`.
 
@@ -181,7 +181,7 @@ avec un verrou PostgreSQL, pour gérer deux demandes simultanées.
 | Cache du menu | `"use cache"` + `cacheTag("menu")`, vidé par une Server Action protégée (`updateTag`) |
 | Langue côté serveur | `next/root-params` (Next.js 16.3+) |
 | Paramètres de la boutique | table `shop_settings` (+ `reservation_days_ahead`, `pickup_days_ahead`) |
-| Hébergement | Site ET API sur Vercel (API : fonction Python, `backend/index.py`), base sur Neon. Render écarté (carte bancaire exigée), `render.yaml` gardé en alternative |
+| Hébergement | Site ET API sur Vercel (API : fonction Python, `backend/index.py`), base sur Neon. Render écarté (carte bancaire exigée) |
 | Connexion à Neon | `DATABASE_URL` pooled pour l'API (*prepared statements* psycopg désactivés, PgBouncer en mode transaction), `DATABASE_URL_UNPOOLED` directe pour Alembic |
 | Fermetures exceptionnelles (décision K levée) | table `closures` (`day` clé primaire, `reason`) ; `opening_window` renvoie « fermé » ce jour-là ; routes `GET/PUT/DELETE /admin/closures[/{day}]` ; fermetures à venir dans `/shop/info` |
 | E-mails | Resend par HTTP (`app/services/notifications.py`), envoyés après le `commit`, erreurs journalisées sans bloquer ; café prévenu (`NOTIFY_EMAIL`), clients si `CUSTOMER_EMAILS=true` |

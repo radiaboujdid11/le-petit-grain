@@ -1,6 +1,6 @@
 # PostgreSQL pour le DÉVELOPPEMENT LOCAL uniquement.
 # Démarrer : docker compose up -d      Arrêter : docker compose down
-# Les identifiants ci-dessous sont locaux et sans valeur ; la production aura les siens (phase 7).
+# Les identifiants ci-dessous sont locaux et sans valeur ; la production (Neon) a les siens.
 
 services:
   db:

@@ -29,3 +29,6 @@ SKILL.md
 
 # Dossier de build parasite à la racine (le vrai est frontend/.next)
 /.next/
+
+# Images et maquettes de référence (sources de travail, non publiées)
+docs/references/

@@ -156,8 +156,6 @@ et le compte admin. Les commandes et réservations sont celles des vrais clients
 `alembic upgrade <avant>:<après> --sql` et l'exécuter dans l'éditeur SQL de Neon
 (avant de déployer le code qui utilise la nouvelle table).
 
-Alternative : [`render.yaml`](render.yaml) décrit le même backend pour Render (migrations au déploiement).
-
 ### Base Neon
 Le projet est lié à Neon (`neon.ts`, branche `production`). `neon deploy` écrit les adresses dans
 `.env.local` à la racine (non commité) :
@@ -165,13 +163,8 @@ Le projet est lié à Neon (`neon.ts`, branche `production`). `neon deploy` écr
   sont alors désactivés, car le pooler PgBouncer de Neon fonctionne en mode transaction ;
 - `DATABASE_URL_UNPOOLED` (connexion directe) pour les migrations Alembic.
 
-Pour utiliser Neon en local à la place de Docker :
-```powershell
-cd backend
-powershell -ExecutionPolicy Bypass -File scripts\neon.ps1 -Setup   # 1re fois : tables, menu, démo, admin
-powershell -ExecutionPolicy Bypass -File scripts\neon.ps1          # ensuite : l'API seule
-```
-Sur Render, renseigner les mêmes `DATABASE_URL` et `DATABASE_URL_UNPOOLED`.
+En local, on travaille sur la base Docker. `seed_demo` (qui efface les commandes) **refuse de
+tourner sur une autre base que `localhost`** : impossible d'effacer la production par erreur.
 
 ---
 

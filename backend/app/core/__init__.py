@@ -1,1 +1,1 @@
-# Outils transversaux : langue, erreurs, sécurité (plus tard).
+# Outils transversaux : langue, erreurs, fuseau horaire, sécurité, sessions admin, limitation.

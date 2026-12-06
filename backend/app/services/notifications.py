@@ -31,7 +31,7 @@ def _post(payload: dict, api_key: str) -> None:
                  "User-Agent": "le-petit-grain-api"},
         method="POST",
     )
-    with urllib.request.urlopen(request, timeout=8) as response:  # noqa: S310 (adresse fixe, https)
+    with urllib.request.urlopen(request, timeout=8) as response:
         response.read()
 
 
@@ -103,7 +103,10 @@ def order_created(order: Order) -> None:
     send_email(
         settings.notify_email or "",
         f"Nouvelle commande {order.order_number} · retrait {_when(order.pickup_at)}",
-        _layout("Nouvelle commande à préparer", rows, footer=f'<a href="{_site()}/fr/admin/orders">Ouvrir les commandes</a>'),
+        _layout(
+            "Nouvelle commande à préparer", rows,
+            footer=f'<a href="{_site()}/fr/admin/orders">Ouvrir les commandes</a>',
+        ),
         reply_to=order.customer_email,
     )
     if settings.customer_emails:

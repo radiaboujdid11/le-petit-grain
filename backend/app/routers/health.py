@@ -1,6 +1,6 @@
 """Route de santé : vérifie que le serveur ET la base de données répondent.
 
-Utile en développement, et pour Render (phase 7) qui surveille cette adresse.
+Utile en développement, et pour l'hébergeur qui peut surveiller cette adresse.
 """
 
 from typing import Literal

@@ -90,10 +90,12 @@ def compute_stats(db: Session, days: int, now: datetime) -> Stats:
         guests_count=guests,
         reservation_fill_rate=round(min(fill_rate, 1.0), 4),
         pending_orders=db.scalar(
-            select(func.count()).select_from(Order).where(Order.status.in_(("pending", "confirmed", "preparing", "ready")))
+            select(func.count())
+            .select_from(Order)
+            .where(Order.status.in_(("pending", "confirmed", "preparing", "ready")))
         ),
         unread_messages=db.scalar(select(func.count()).select_from(ContactMessage).where(ContactMessage.is_read.is_(False))),
     )
 
 
-__all__ = ["compute_stats", "SHOP_TZ"]
+__all__ = ["SHOP_TZ", "compute_stats"]

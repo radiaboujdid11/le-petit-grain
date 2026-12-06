@@ -7,13 +7,13 @@ from app.models.reservations import Reservation
 from app.models.shop import Closure, OpeningHours, ShopSettings
 
 __all__ = [
+    "ORDER_STATUSES",
+    "ORDER_TRANSITIONS",
     "AdminSession",
     "AdminUser",
     "Category",
     "Closure",
     "ContactMessage",
-    "ORDER_STATUSES",
-    "ORDER_TRANSITIONS",
     "OpeningHours",
     "Order",
     "OrderItem",

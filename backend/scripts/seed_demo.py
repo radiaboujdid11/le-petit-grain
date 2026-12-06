@@ -2,6 +2,7 @@
 tableau de bord soit parlant pendant la démo.
 
 ⚠️ SUPPRIME les commandes et réservations existantes (données de démonstration uniquement).
+Par sécurité, refuse de tourner ailleurs que sur une base locale (localhost).
 Lancer depuis le dossier backend/ (après seed_menu) :
     .venv\\Scripts\\python.exe -m scripts.seed_demo
 """
@@ -9,8 +10,9 @@ Lancer depuis le dossier backend/ (après seed_menu) :
 import random
 from datetime import datetime, timedelta
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, make_url, select
 
+from app.config import get_settings
 from app.core.security import new_token, short_reference
 from app.core.timezone import local_datetime, now_utc, today_local
 from app.database import SessionLocal
@@ -43,6 +45,12 @@ def person():
 
 
 def main() -> None:
+    # Garde-fou : ce script efface les vraies commandes. Jamais sur la base de production.
+    url = make_url(get_settings().database_url)
+    if url.host not in {"localhost", "127.0.0.1"}:
+        raise SystemExit(
+            f"Refusé : seed_demo efface les commandes, il ne tourne que sur une base locale (ici {url.host})."
+        )
     now = now_utc()
     today = today_local()
     with SessionLocal() as db:
@@ -70,7 +78,8 @@ def main() -> None:
             # ---------- Commandes à emporter
             for _ in range(int(random.randint(16, 26) * (1.4 if weekend else 1) * growth)):
                 hour = random.choices(list(HOUR_WEIGHTS), weights=list(HOUR_WEIGHTS.values()))[0]
-                pickup = local_datetime(day, datetime.min.time()) + timedelta(hours=hour, minutes=random.choice([0, 15, 30, 45]))
+                minutes = random.choice([0, 15, 30, 45])
+                pickup = local_datetime(day, datetime.min.time()) + timedelta(hours=hour, minutes=minutes)
                 if not open_at + timedelta(minutes=20) <= pickup <= close_at - timedelta(minutes=15):
                     continue
                 if pickup < now:
@@ -83,7 +92,8 @@ def main() -> None:
                 used_numbers.add(number)
                 name, phone, email = person()
                 order = Order(order_number=number, status=status, customer_name=name, customer_phone=phone,
-                              customer_email=email, pickup_at=pickup, total_cents=0, locale=random.choice(["fr", "fr", "en"]),
+                              customer_email=email, pickup_at=pickup, total_cents=0,
+                              locale=random.choice(["fr", "fr", "en"]),
                               created_at=pickup - timedelta(minutes=random.randint(25, 240)))
                 for product in set(random.choices(products, weights=weights, k=random.randint(1, 4))):
                     qty = random.choices([1, 2, 3], weights=[6, 3, 1])[0]

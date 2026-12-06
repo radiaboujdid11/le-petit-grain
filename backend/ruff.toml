@@ -1,0 +1,16 @@
+# Vérification du code Python : .venv\Scripts\python.exe -m ruff check .
+target-version = "py312"
+line-length = 120
+
+[lint]
+# Erreurs (E, F), imports triés (I), syntaxe moderne (UP), bugs probables (B), simplifications (SIM, RUF)
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = [
+  "B008",   # Depends(...) en valeur par défaut : c'est le fonctionnement normal de FastAPI
+  "RUF001", # guillemets « » et apostrophes typographiques : voulus (textes en français)
+  "RUF002",
+  "RUF003",
+]
+
+[lint.per-file-ignores]
+"alembic/versions/*" = ["E501"] # fichiers générés par Alembic

@@ -15,14 +15,14 @@ os.environ.setdefault(
     "postgresql+psycopg://lpg:lpg_dev_password@localhost:5432/lepetitgrain_test",
 )
 
-import pytest  # noqa: E402  (imports après la configuration, volontairement)
-from alembic import command  # noqa: E402
-from alembic.config import Config  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
-from sqlalchemy.orm import Session  # noqa: E402
+import pytest
+from alembic.config import Config
+from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session
 
-from app.database import engine, get_db  # noqa: E402
-from app.main import app  # noqa: E402
+from alembic import command
+from app.database import engine, get_db
+from app.main import app
 
 ALEMBIC_INI = Path(__file__).resolve().parent.parent / "alembic.ini"
 

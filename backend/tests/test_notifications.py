@@ -53,7 +53,8 @@ def test_confirmation_client_si_activee(api, mailbox, monkeypatch):
 def test_reservation_creee_modifiee_annulee(api, mailbox, monkeypatch):
     monkeypatch.setattr(get_settings(), "customer_emails", True)
     available = [s for s in slots(api) if s["available"]]
-    created = api.post("/api/v1/reservations", json={"start_at": available[0]["start"], "party_size": 2, **GUEST}).json()
+    booking = {"start_at": available[0]["start"], "party_size": 2, **GUEST}
+    created = api.post("/api/v1/reservations", json=booking).json()
     token = created["manage_token"]
     # Café + client ; le client reçoit le lien de gestion
     assert [m["to"] for m in mailbox] == [[SHOP], [GUEST["customer_email"]]]
@@ -65,13 +66,15 @@ def test_reservation_creee_modifiee_annulee(api, mailbox, monkeypatch):
 
 
 def test_message_de_contact(api, mailbox):
-    api.post("/api/v1/contact", json={"name": "Nora", "email": "nora@example.com", "message": "Avez-vous des gâteaux sans gluten ?"})
+    message = {"name": "Nora", "email": "nora@example.com", "message": "Avez-vous des gâteaux sans gluten ?"}
+    api.post("/api/v1/contact", json=message)
     assert mailbox[0]["to"] == [SHOP] and mailbox[0]["reply_to"] == "nora@example.com"
 
 
 def test_texte_client_echappe(api, mailbox):
     # Un nom piégé ne doit pas injecter de HTML dans l'e-mail du café
-    api.post("/api/v1/contact", json={"name": "<b>Pirate</b>", "email": "p@example.com", "message": "<script>alert(1)</script> bonjour"})
+    trap = {"name": "<b>Pirate</b>", "email": "p@example.com", "message": "<script>alert(1)</script> bonjour"}
+    api.post("/api/v1/contact", json=trap)
     assert "<script>" not in mailbox[0]["html"] and "&lt;script&gt;" in mailbox[0]["html"]
 
 

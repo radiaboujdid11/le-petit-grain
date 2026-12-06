@@ -2,14 +2,14 @@
 et converties en heure de Casablanca pour les horaires, créneaux et statistiques.
 (Le paquet « tzdata » fournit les règles du fuseau, y compris sous Windows.)"""
 
-from datetime import date, datetime, time, timezone
+from datetime import UTC, date, datetime, time
 from zoneinfo import ZoneInfo
 
 SHOP_TZ = ZoneInfo("Africa/Casablanca")
 
 
 def now_utc() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def today_local() -> date:

@@ -43,7 +43,7 @@ class Settings(BaseSettings):
     @field_validator("database_url", "database_url_unpooled")
     @classmethod
     def use_psycopg_driver(cls, url: str | None) -> str | None:
-        """Render / Neon fournissent « postgres://… » ou « postgresql://… » :
+        """Neon et la plupart des hébergeurs fournissent « postgres://… » ou « postgresql://… » :
         on précise le pilote psycopg 3 attendu par SQLAlchemy."""
         if url is None:
             return None

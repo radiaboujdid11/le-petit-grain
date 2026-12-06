@@ -1,13 +1,9 @@
 """Tests des routes publiques du menu, avec le vrai menu (scripts/seed_menu.py)."""
 
-import pytest
 from sqlalchemy import func, select
 
 from app.models import Category, Product
 from scripts.seed_menu import CATEGORIES, PRODUCTS, seed_menu
-
-
-
 
 # ---------- Catégories ----------
 

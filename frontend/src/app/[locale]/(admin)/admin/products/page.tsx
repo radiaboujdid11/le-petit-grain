@@ -37,7 +37,7 @@ export default function AdminProductsPage() {
   }
 
   const cats = categories.data ?? [];
-  const toggle = "rounded-full border px-2.5 py-1 text-[11px] uppercase tracking-[0.08em] transition-colors";
+  const toggle = "rounded-full border px-2.5 py-1 text-xs uppercase tracking-[0.08em] transition-colors";
 
   return (
     <>
@@ -84,7 +84,7 @@ export default function AdminProductsPage() {
                     </button>
                     <button type="button" aria-pressed={product.is_bestseller} onClick={() => patch(product, { is_bestseller: !product.is_bestseller })}
                       className={`${toggle} ${product.is_bestseller ? "border-cream bg-cream text-cocoa" : "border-caramel text-vanilla/50"}`}>
-                      ✦ Best-seller
+                      Best-seller
                     </button>
                     <button type="button" onClick={() => setEditing(product.id)} className="text-xs text-vanilla/70 hover:text-cream">Modifier</button>
                     <button type="button" className="text-xs text-vanilla/50 hover:text-red-200"

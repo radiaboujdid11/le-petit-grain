@@ -88,7 +88,7 @@ export function ReservationView() {
             people: t("people", { count: created.party_size }),
           })}
         </p>
-        <p className="mt-6 text-[11px] uppercase tracking-[0.2em] text-vanilla/70">{t("reference")}</p>
+        <p className="mt-6 text-xs uppercase tracking-[0.2em] text-vanilla/70">{t("reference")}</p>
         <p className="font-serif text-3xl text-cream">{created.reference}</p>
 
         <div className="mt-10 w-full border-t border-caramel/40 pt-8">
@@ -121,7 +121,7 @@ export function ReservationView() {
       <DayPicker days={days} value={day ?? ""} onChange={(d) => { setChosenDay(d); setSlot(null); }} label={t("date")} />
 
       <fieldset>
-        <legend className="mb-3 text-[11px] uppercase tracking-[0.2em] text-vanilla/80">{t("party")}</legend>
+        <legend className="mb-3 text-xs uppercase tracking-[0.2em] text-vanilla/80">{t("party")}</legend>
         <div className="flex flex-wrap gap-2">
           {Array.from({ length: maxParty }, (_, i) => i + 1).map((n) => (
             <button

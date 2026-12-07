@@ -1,7 +1,6 @@
 "use client";
 // Vitrine des boissons : les photos défilent AUTOMATIQUEMENT, comme une vidéo.
 // - fondu enchaîné + zoom lent sur chaque photo (dans une arche)
-// - halo de la couleur de la boisson derrière l'arche
 // - nom révélé dans un masque horizontal, barre de progression
 // - pause : bouton (obligatoire pour l'accessibilité), survol, ou clic sur une boisson
 // - « réduire les animations » : pas de défilement automatique, simple fondu
@@ -52,13 +51,6 @@ export function DrinkShowcase({ prices }: { prices: Record<string, number> }) {
 
   return (
     <div className="relative flex flex-col items-center" onKeyDown={onKeyDown}>
-      {/* Halo lumineux de la couleur de la boisson (fondu entre les couleurs) */}
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-10 h-80 w-80 rounded-full opacity-40 blur-3xl sm:h-[28rem] sm:w-[28rem]"
-        animate={{ backgroundColor: flavor.accent }}
-        transition={{ duration: 1 }}
-      />
 
       {/* Arche contenant TOUTES les photos superposées : seule l'active est visible.
           Elles sont ainsi déjà chargées, le fondu ne « clignote » jamais. */}
@@ -125,7 +117,7 @@ export function DrinkShowcase({ prices }: { prices: Record<string, number> }) {
 
       {/* Prix + ajout au panier */}
       <div className="mt-5 flex items-center gap-3">
-        {price !== undefined && <span className="font-medium text-cream">{formatPrice(price, locale)}</span>}
+        {price !== undefined && <span className="text-cream">{formatPrice(price, locale)}</span>}
         <AddToCartButton slug={flavor.productSlug} name={flavor.name[locale]} disabled={price === undefined} />
       </div>
 

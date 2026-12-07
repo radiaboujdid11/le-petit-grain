@@ -36,7 +36,7 @@ export default async function MenuPage() {
       {/* En-tête : grain, titre, slogan, photo en arche avec un contour Caramel décalé */}
       <header className="flex flex-col items-center gap-3 pt-14 pb-10 text-center">
         <BeanIcon className="h-12 w-12 text-cream" />
-        <p className="text-[11px] uppercase tracking-[0.3em] text-toffee">{t("eyebrow")}</p>
+        <p className="text-xs uppercase tracking-[0.3em] text-toffee">{t("eyebrow")}</p>
         <h1 className="font-serif text-4xl uppercase tracking-[0.12em] sm:text-5xl">{t("title")}</h1>
         <p className="font-serif text-sm uppercase tracking-[4px] text-cream">{t("subtitle")}</p>
 
@@ -74,7 +74,7 @@ export default async function MenuPage() {
           <Nut className="h-3.5 w-3.5 text-cream" strokeWidth={1.5} aria-hidden="true" />
           {t("nuts")}
         </span>
-        <span className="inline-flex items-center gap-1.5 text-cream">✦ {t("bestseller")}</span>
+        <span className="text-cream uppercase tracking-[0.2em]">{t("bestseller")}</span>
       </aside>
     </main>
   );

@@ -57,10 +57,10 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/menu/
         </div>
 
         <div>
-          <p className="text-[11px] uppercase tracking-[0.3em] text-toffee">{product.category.name}</p>
+          <p className="text-xs uppercase tracking-[0.3em] text-toffee">{product.category.name}</p>
           <h1 className="mt-3 font-serif text-3xl leading-tight uppercase tracking-[0.1em] sm:text-4xl">{product.name}</h1>
           {product.is_bestseller && (
-            <p className="mt-3 text-[11px] uppercase tracking-[0.2em] text-cream">✦ {tMenu("bestseller")}</p>
+            <p className="mt-3 text-xs uppercase tracking-[0.2em] text-cream">{tMenu("bestseller")}</p>
           )}
           <p className="mt-6 max-w-md text-lg leading-relaxed text-vanilla/85">{product.description}</p>
           <p className="mt-6 font-serif text-3xl text-cream">{formatPrice(product.price_cents, locale)}</p>

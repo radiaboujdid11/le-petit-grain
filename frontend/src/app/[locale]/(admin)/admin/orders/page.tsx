@@ -104,11 +104,11 @@ export default function AdminOrdersPage() {
             </div>
             <div className="min-w-0">
               <p>
-                <span className="font-medium">{order.customer_name}</span>
+                <span className="text-cream">{order.customer_name}</span>
                 <span className="ml-2 text-sm text-vanilla/60">{order.customer_phone}</span>
               </p>
               <p className="text-sm text-vanilla/80">{order.items.map((i) => `${i.quantity}× ${i.name}`).join(" · ")}</p>
-              {order.notes && <p className="text-sm text-cream italic">« {order.notes} »</p>}
+              {order.notes && <p className="text-sm text-cream">« {order.notes} »</p>}
             </div>
             <div className="flex flex-wrap items-center gap-2 md:justify-end">
               <span className="mr-2 text-sm">{formatPrice(order.total_cents, "fr")}</span>

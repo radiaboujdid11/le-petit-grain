@@ -37,24 +37,24 @@ export function OrderView() {
   return (
     <div className="mx-auto flex max-w-xl flex-col items-center py-14 text-center">
       <BeanIcon className="h-12 w-12 text-cream" />
-      <p className="mt-6 text-[11px] uppercase tracking-[0.3em] text-toffee">{t("eyebrow")}</p>
+      <p className="mt-6 text-xs uppercase tracking-[0.3em] text-toffee">{t("eyebrow")}</p>
       <h1 className="mt-3 font-serif text-3xl uppercase tracking-[0.1em] sm:text-4xl">{t("title")}</h1>
 
       {/* Numéro de commande dans un cercle (à montrer au comptoir) */}
       <div className="mt-10 flex h-44 w-44 flex-col items-center justify-center rounded-full border border-caramel">
-        <span className="text-[10px] uppercase tracking-[0.2em] text-vanilla/70">{t("number")}</span>
+        <span className="text-xs uppercase tracking-[0.2em] text-vanilla/70">{t("number")}</span>
         <span className="mt-2 font-serif text-3xl text-cream">{order.order_number}</span>
       </div>
       <p className="mt-3 text-xs text-vanilla/70">{t("numberHint")}</p>
 
       <dl className="mt-10 grid w-full grid-cols-2 divide-x divide-caramel/40 border-y border-caramel/40 py-5">
         <div>
-          <dt className="text-[11px] uppercase tracking-[0.2em] text-vanilla/70">{t("pickup")}</dt>
+          <dt className="text-xs uppercase tracking-[0.2em] text-vanilla/70">{t("pickup")}</dt>
           <dd className="mt-1 capitalize">{formatDay(order.pickup_at, locale)}</dd>
           <dd className="font-serif text-2xl text-cream">{formatTime(order.pickup_at, locale)}</dd>
         </div>
         <div>
-          <dt className="text-[11px] uppercase tracking-[0.2em] text-vanilla/70">{t("status")}</dt>
+          <dt className="text-xs uppercase tracking-[0.2em] text-vanilla/70">{t("status")}</dt>
           <dd className="mt-1 font-serif text-2xl text-cream" aria-live="polite">{t(`statuses.${order.status}`)}</dd>
           <dd>
             <button type="button" onClick={reload} className="mt-1 inline-flex items-center gap-1 text-xs text-vanilla/70 hover:text-cream">
@@ -65,7 +65,7 @@ export function OrderView() {
       </dl>
 
       <section className="mt-8 w-full text-left">
-        <h2 className="text-[11px] uppercase tracking-[0.2em] text-vanilla/70">{t("items")}</h2>
+        <h2 className="text-xs uppercase tracking-[0.2em] text-vanilla/70">{t("items")}</h2>
         <ul className="mt-3 flex flex-col gap-2">
           {order.items.map((item) => (
             <li key={item.slug} className="flex justify-between gap-3">

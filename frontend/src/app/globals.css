@@ -84,6 +84,8 @@ body {
   line-height: 1.625;
   /* Marcellus n'a qu'une graisse : le navigateur ne fabrique ni faux gras ni faux italique */
   font-synthesis: none;
+  /* Chiffres de même largeur : les prix et les totaux s'alignent */
+  font-variant-numeric: tabular-nums;
 }
 
 /* Un <fieldset> refuse par défaut de rétrécir (min-width: min-content) :

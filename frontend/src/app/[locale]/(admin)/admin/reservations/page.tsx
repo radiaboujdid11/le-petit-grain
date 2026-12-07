@@ -52,7 +52,7 @@ export default function AdminReservationsPage() {
               <p className="text-xs text-vanilla/60">jusqu&apos;à {formatTime(r.end_at, "fr")} · {r.reference}</p>
             </div>
             <div>
-              <p><span className="font-medium">{r.customer_name}</span> <span className="ml-2 text-sm text-vanilla/60">{r.customer_phone}</span></p>
+              <p><span className="text-cream">{r.customer_name}</span> <span className="ml-2 text-sm text-vanilla/60">{r.customer_phone}</span></p>
               <p className="text-sm text-vanilla/80">{r.party_size} personne(s){r.notes ? ` · « ${r.notes} »` : ""}</p>
             </div>
             <div className="flex items-center gap-2">

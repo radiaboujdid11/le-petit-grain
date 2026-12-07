@@ -29,14 +29,14 @@ export default async function ContactPage() {
         {/* Coordonnées et horaires */}
         <div className="flex flex-col gap-10 md:pr-16">
           <section>
-            <h2 className="mb-3 flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-toffee">
+            <h2 className="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-toffee">
               <MapPin className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> {t("address")}
             </h2>
             <p className="text-lg">{shop.address.street}<br />{shop.address.city}, {shop.address.country}</p>
           </section>
 
           <section>
-            <h2 className="mb-3 flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-toffee">
+            <h2 className="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-toffee">
               <Clock className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" /> {t("hours")}
             </h2>
             <dl className="divide-y divide-caramel/30">
@@ -51,7 +51,7 @@ export default async function ContactPage() {
             {/* Fermetures exceptionnelles à venir (ajoutées dans l'admin, page Réglages) */}
             {closures.length > 0 && (
               <>
-                <h3 className="mt-6 mb-2 text-[11px] uppercase tracking-[0.2em] text-toffee">{t("closures")}</h3>
+                <h3 className="mt-6 mb-2 text-xs uppercase tracking-[0.2em] text-toffee">{t("closures")}</h3>
                 <ul className="divide-y divide-caramel/30">
                   {closures.map((c) => (
                     <li key={c.day} className="flex justify-between gap-4 py-2">

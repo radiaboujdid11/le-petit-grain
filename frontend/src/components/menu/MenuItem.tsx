@@ -6,18 +6,9 @@ import type { Product } from "@/lib/api";
 import { formatPrice, type Locale } from "@/lib/format";
 
 // Une ligne du menu (maquette Claude Design) :
-//   ✦ BEST-SELLER
+//   BEST-SELLER
 //   Nom ─────────────────── 22,00 DH  (+)
-//   Description                     🌿 🌰
-
-// Petite étoile à 4 branches du badge (dessin repris de la maquette)
-function Sparkle() {
-  return (
-    <svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">
-      <path d="M5 0L6 4L10 5L6 6L5 10L4 6L0 5L4 4Z" />
-    </svg>
-  );
-}
+//   Description          (icônes feuille et noix)
 
 export function MenuItem({ product }: { product: Product }) {
   const t = useTranslations("Menu");
@@ -27,8 +18,7 @@ export function MenuItem({ product }: { product: Product }) {
     // Produit épuisé : estompé, mais toujours visible (le client sait qu'il existe)
     <li className={`flex flex-col gap-1 ${product.is_available ? "" : "opacity-50"}`}>
       {product.is_bestseller && (
-        <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-cream">
-          <Sparkle />
+        <span className="text-xs uppercase tracking-[0.2em] text-cream">
           {t("bestseller")}
         </span>
       )}
@@ -41,7 +31,7 @@ export function MenuItem({ product }: { product: Product }) {
         </h3>
         {/* Filet de liaison entre le nom et le prix (décoratif, Caramel autorisé) */}
         <span className="min-w-4 flex-1 -translate-y-1.5 border-b border-caramel" aria-hidden="true" />
-        <span className="text-sm font-medium whitespace-nowrap text-cream">
+        <span className="text-sm whitespace-nowrap text-cream">
           {formatPrice(product.price_cents, locale)}
         </span>
         <AddToCartButton

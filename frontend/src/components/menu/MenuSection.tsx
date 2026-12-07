@@ -12,7 +12,7 @@ export function MenuSection({ category, products }: { category: Category; produc
 
   return (
     <section id={`cat-${category.slug}`} className="break-inside-avoid scroll-mt-40 pt-14 pb-2">
-      <h2 className="text-center font-serif text-[22px] font-semibold uppercase tracking-[0.3em] text-cream">
+      <h2 className="text-center font-serif text-[22px] uppercase tracking-[0.3em] text-cream">
         {category.name}
       </h2>
       <div className="mt-3 mb-8 flex items-center justify-center gap-3" aria-hidden="true">

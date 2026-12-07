@@ -50,13 +50,13 @@ export function ProductCard({ slug, category, name, price, image, available = tr
         </div>
       </div>
 
-      <p className="mt-4 text-[11px] uppercase tracking-[0.25em] text-toffee">{category}</p>
+      <p className="mt-4 text-xs uppercase tracking-[0.25em] text-toffee">{category}</p>
       <h3 className="mt-1.5 font-serif text-lg uppercase tracking-[0.08em] sm:text-xl">
         <Link href={`/menu/${slug}`} className="transition-colors duration-200 hover:text-cream">
           {name}
         </Link>
       </h3>
-      <p className="mt-1.5 text-sm font-medium text-cream">{price}</p>
+      <p className="mt-1.5 text-sm text-cream">{price}</p>
     </article>
   );
 }

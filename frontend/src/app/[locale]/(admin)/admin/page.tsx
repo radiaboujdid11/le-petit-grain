@@ -3,8 +3,10 @@
 // heures de pointe, panier moyen, taux de remplissage des réservations.
 
 import { useState } from "react";
+import { Mail } from "lucide-react";
 import { AdminTitle } from "@/components/admin/AdminShell";
 import { ColumnChart, DataTable, RankingChart, StatTile } from "@/components/admin/Charts";
+import { Link } from "@/i18n/navigation";
 import { formatPrice } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
 
@@ -93,7 +95,10 @@ export default function DashboardPage() {
           </div>
 
           {stats.unread_messages > 0 && (
-            <p className="text-sm text-cream">✉ {stats.unread_messages} message(s) de contact non lu(s).</p>
+            <Link href="/admin/messages" className="inline-flex items-center gap-2 text-sm text-cream transition-colors hover:text-vanilla">
+              <Mail className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              {stats.unread_messages} message(s) de contact non lu(s)
+            </Link>
           )}
         </div>
       )}

@@ -13,7 +13,7 @@ type Size = "md" | "lg";
 // Style du skill : MAJUSCULES espacées ; au survol, légère montée + ombre (200 ms).
 // Forme en pilule conservée (choix « pas de carrés »).
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium " +
+  "inline-flex items-center justify-center gap-2 rounded-full " +
   "uppercase tracking-[0.08em] " +
   "transition duration-200 ease-brand hover:-translate-y-0.5 hover:shadow-lift " +
   // Contour visible quand on navigue au clavier (Tab) : accessibilité

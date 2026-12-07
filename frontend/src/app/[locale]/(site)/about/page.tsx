@@ -49,7 +49,7 @@ export default async function AboutPage() {
               <span className="flex h-16 w-16 items-center justify-center rounded-full border border-caramel">
                 <Icon className="h-7 w-7 text-toffee" strokeWidth={1.5} aria-hidden="true" />
               </span>
-              <h3 className="font-serif text-xl font-semibold uppercase tracking-[0.12em]">{title}</h3>
+              <h3 className="font-serif text-xl uppercase tracking-[0.12em]">{title}</h3>
               <p className="max-w-xs text-sm leading-relaxed text-vanilla/80">{text}</p>
             </li>
           ))}

@@ -3,8 +3,6 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { flavors } from "./flavors";
 
-const HEX = /^#[0-9A-Fa-f]{6}$/; // couleur au format #RRGGBB
-
 describe("flavors", () => {
   it("contient 6 boissons aux identifiants uniques", () => {
     expect(flavors).toHaveLength(6);
@@ -22,10 +20,6 @@ describe("flavors", () => {
   it.each(flavors)("$id : la photo existe dans public/", (flavor) => {
     // « /images/… » sur le site = « public/images/… » sur le disque
     expect(existsSync(`public${flavor.image}`)).toBe(true);
-  });
-
-  it.each(flavors)("$id : couleur d'accent valide", (flavor) => {
-    expect(flavor.accent).toMatch(HEX);
   });
 
 });

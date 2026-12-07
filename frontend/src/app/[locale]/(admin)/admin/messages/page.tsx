@@ -20,7 +20,7 @@ export default function AdminMessagesPage() {
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p>
                 {!m.is_read && <span className="mr-2 inline-block h-2 w-2 rounded-full bg-cream" aria-label="Non lu" />}
-                <span className="font-medium">{m.name}</span>{" "}
+                <span className="text-cream">{m.name}</span>{" "}
                 <a href={`mailto:${m.email}`} className="text-sm text-cream hover:underline">{m.email}</a>
                 <span className="ml-2 text-xs uppercase text-vanilla/50">{m.locale}</span>
               </p>

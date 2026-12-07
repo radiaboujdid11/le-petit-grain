@@ -16,8 +16,8 @@ import { navLinks } from "./nav-links";
 const linkClass =
   "relative text-xs uppercase tracking-[0.15em] text-vanilla/80 " +
   "transition-colors duration-200 ease-brand hover:text-cream " +
-  "after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-cream " +
-  "after:transition-all after:duration-300 after:ease-brand hover:after:w-full";
+  "after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 " +
+  "after:bg-cream after:transition-transform after:duration-300 after:ease-brand hover:after:scale-x-100";
 
 export function Header() {
   const t = useTranslations("Nav"); // textes de la section « Nav » de messages/fr.json ou en.json

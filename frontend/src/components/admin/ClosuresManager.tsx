@@ -58,11 +58,11 @@ export function ClosuresManager() {
 
       <form onSubmit={add} className="mb-8 flex flex-wrap items-end gap-6 text-sm">
         <label className="flex flex-col gap-1">
-          <span className="text-[11px] uppercase tracking-[0.2em] text-vanilla/80">Jour</span>
+          <span className="text-xs uppercase tracking-[0.2em] text-vanilla/80">Jour</span>
           <input type="date" name="day" required min={today} className={`${input} [color-scheme:dark]`} />
         </label>
         <label className="flex min-w-56 flex-1 flex-col gap-1">
-          <span className="text-[11px] uppercase tracking-[0.2em] text-vanilla/80">Motif (facultatif)</span>
+          <span className="text-xs uppercase tracking-[0.2em] text-vanilla/80">Motif (facultatif)</span>
           <input type="text" name="reason" maxLength={120} placeholder="Aïd, congés, inventaire…" className={input} />
         </label>
         <Button type="submit" variant="secondary">Fermer ce jour</Button>

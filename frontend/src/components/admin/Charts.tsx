@@ -10,7 +10,7 @@ type Bar = { label: string; value: number; tooltip: string };
 export function StatTile({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
     <div className="flex flex-col gap-1 border-l border-caramel/60 pl-4">
-      <span className="text-[11px] uppercase tracking-[0.18em] text-vanilla/70">{label}</span>
+      <span className="text-xs uppercase tracking-[0.18em] text-vanilla/70">{label}</span>
       <span className="font-serif text-3xl text-vanilla">{value}</span>
       {hint && <span className="text-xs text-vanilla/60">{hint}</span>}
     </div>
@@ -48,7 +48,7 @@ export function ColumnChart({ title, bars, labelEvery = 1 }: { title: string; ba
           ))}
         </div>
         {/* Étiquettes de l'axe : une sur N pour éviter les chevauchements */}
-        <div aria-hidden="true" className="mt-2 flex gap-[2px] text-[10px] text-vanilla/60">
+        <div aria-hidden="true" className="mt-2 flex gap-[2px] text-xs text-vanilla/60">
           {bars.map((bar, i) => (
             <span key={bar.label} className="flex-1 text-center">{i % labelEvery === 0 ? bar.label : ""}</span>
           ))}

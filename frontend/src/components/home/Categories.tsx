@@ -37,10 +37,10 @@ export async function Categories() {
                 <span className="flex h-20 w-20 items-center justify-center rounded-full border border-caramel transition duration-300 ease-brand group-hover:-translate-y-1 group-hover:border-cream">
                   <Icon className="h-8 w-8 text-toffee transition-colors duration-300 group-hover:text-cream" strokeWidth={1.5} />
                 </span>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-vanilla/90">
+                <span className="text-xs uppercase tracking-[0.15em] text-vanilla/90">
                   {category.name}
                 </span>
-                <span className="text-[11px] tracking-[0.1em] text-cream opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <span className="text-xs tracking-[0.1em] text-cream opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   {t("discover")} →
                 </span>
               </Link>

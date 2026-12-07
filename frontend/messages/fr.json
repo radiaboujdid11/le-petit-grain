@@ -153,7 +153,7 @@
   },
   "Order": {
     "metaTitle": "Commande confirmée · Le Petit Grain",
-    "eyebrow": "Merci !",
+    "eyebrow": "Merci",
     "title": "Votre commande est enregistrée",
     "number": "Numéro de commande",
     "numberHint": "À donner au comptoir lors du retrait.",
@@ -220,7 +220,7 @@
     "cancel": "Annuler la réservation",
     "confirmCancel": "Confirmer l'annulation",
     "keep": "Garder ma réservation",
-    "cancelledText": "Votre réservation est annulée. À bientôt chez Le Petit Grain !",
+    "cancelledText": "Votre réservation est annulée. À bientôt chez Le Petit Grain.",
     "newBooking": "Faire une nouvelle réservation"
   },
   "About": {

@@ -73,7 +73,7 @@ export function MenuBrowser({ sections }: { sections: Section[] }) {
                 type="button"
                 onClick={() => goTo(category.slug)}
                 aria-current={on ? "true" : undefined}
-                className={`-mb-px min-h-12 shrink-0 border-b py-4 text-[11px] uppercase tracking-[0.2em] whitespace-nowrap transition-colors duration-200 ${
+                className={`-mb-px min-h-12 shrink-0 border-b py-4 text-xs uppercase tracking-[0.2em] whitespace-nowrap transition-colors duration-200 ${
                   on ? "border-cream text-cream" : "border-transparent text-vanilla/80 hover:text-vanilla"
                 }`}
               >

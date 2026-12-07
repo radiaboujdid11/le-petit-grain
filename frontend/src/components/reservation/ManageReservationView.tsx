@@ -60,21 +60,21 @@ export function ManageReservationView() {
   const cancelled = data.status === "cancelled";
   return (
     <div className="mx-auto flex max-w-xl flex-col items-center text-center">
-      <p className="text-[11px] uppercase tracking-[0.2em] text-vanilla/70">{tRes("reference")}</p>
+      <p className="text-xs uppercase tracking-[0.2em] text-vanilla/70">{tRes("reference")}</p>
       <p className="font-serif text-3xl text-cream">{data.reference}</p>
 
       <dl className="mt-8 grid w-full grid-cols-3 divide-x divide-caramel/40 border-y border-caramel/40 py-5">
         <div className="px-2">
-          <dt className="text-[11px] uppercase tracking-[0.2em] text-vanilla/70">{t("when")}</dt>
+          <dt className="text-xs uppercase tracking-[0.2em] text-vanilla/70">{t("when")}</dt>
           <dd className="mt-1 text-sm capitalize">{formatDay(data.start_at, locale)}</dd>
           <dd className="font-serif text-2xl text-cream">{formatTime(data.start_at, locale)}</dd>
         </div>
         <div className="px-2">
-          <dt className="text-[11px] uppercase tracking-[0.2em] text-vanilla/70">{t("party")}</dt>
+          <dt className="text-xs uppercase tracking-[0.2em] text-vanilla/70">{t("party")}</dt>
           <dd className="mt-1 font-serif text-2xl text-cream">{data.party_size}</dd>
         </div>
         <div className="px-2">
-          <dt className="text-[11px] uppercase tracking-[0.2em] text-vanilla/70">{t("status")}</dt>
+          <dt className="text-xs uppercase tracking-[0.2em] text-vanilla/70">{t("status")}</dt>
           <dd className="mt-1 font-serif text-2xl text-cream">{cancelled ? t("cancelled") : t("confirmed")}</dd>
         </div>
       </dl>

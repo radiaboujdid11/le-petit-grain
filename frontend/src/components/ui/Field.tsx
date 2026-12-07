@@ -23,7 +23,7 @@ export function Field({ label, name, type = "text", multiline, invalid, ...rest 
   return (
     <div className="flex flex-col gap-1">
       {/* <label for> relié au champ : obligatoire pour l'accessibilité */}
-      <label htmlFor={id} className="text-[11px] uppercase tracking-[0.2em] text-vanilla/80">
+      <label htmlFor={id} className="text-xs uppercase tracking-[0.2em] text-vanilla/80">
         {label}
         {rest.required && <span aria-hidden="true" className="text-cream"> *</span>}
       </label>

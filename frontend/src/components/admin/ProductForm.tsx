@@ -76,7 +76,7 @@ export function ProductForm({ categories, product, onSaved, onCancel }: Props) {
     <form onSubmit={submit} className="flex flex-col gap-5 border-l border-caramel py-2 pl-5">
       <div className="grid gap-5 md:grid-cols-3">
         <div className="flex flex-col gap-1">
-          <label htmlFor="field-category_id" className="text-[11px] uppercase tracking-[0.2em] text-vanilla/80">Catégorie *</label>
+          <label htmlFor="field-category_id" className="text-xs uppercase tracking-[0.2em] text-vanilla/80">Catégorie *</label>
           <select id="field-category_id" name="category_id" defaultValue={product?.category_id ?? categories[0]?.id}
             className="border-0 border-b border-caramel bg-cocoa py-2.5 focus:border-cream focus:outline-none">
             {categories.map((c) => <option key={c.id} value={c.id}>{c.name_fr}</option>)}

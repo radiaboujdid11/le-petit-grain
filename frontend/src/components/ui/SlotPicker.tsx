@@ -18,7 +18,7 @@ export function DayPicker({ days, value, onChange, label }: DayPickerProps) {
   const locale = useLocale() as Locale;
   return (
     <fieldset>
-      <legend className="mb-3 text-[11px] uppercase tracking-[0.2em] text-vanilla/80">{label}</legend>
+      <legend className="mb-3 text-xs uppercase tracking-[0.2em] text-vanilla/80">{label}</legend>
       <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
         {days.map((day) => (
           <button key={day} type="button" aria-pressed={day === value} onClick={() => onChange(day)} className={`${pill(day === value)} shrink-0 capitalize`}>
@@ -43,7 +43,7 @@ type SlotPickerProps = {
 export function SlotPicker({ slots, value, onChange, label, loadingText, emptyText, fullText }: SlotPickerProps) {
   return (
     <fieldset>
-      <legend className="mb-3 text-[11px] uppercase tracking-[0.2em] text-vanilla/80">{label}</legend>
+      <legend className="mb-3 text-xs uppercase tracking-[0.2em] text-vanilla/80">{label}</legend>
       {slots === null ? (
         <p role="status" className="text-sm text-vanilla/70">{loadingText}</p>
       ) : slots.length === 0 ? (

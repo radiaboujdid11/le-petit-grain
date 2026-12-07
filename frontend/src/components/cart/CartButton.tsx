@@ -26,7 +26,7 @@ export function CartButton() {
           initial={reduceMotion ? false : { scale: 1.35 }}
           animate={{ scale: 1 }}
           transition={{ duration: 0.35, ease: [0, 0, 0.3, 1] }}
-          className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-cream px-1 text-[10px] font-medium text-cocoa"
+          className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-cream px-1 text-xs text-cocoa"
         >
           {count}
         </motion.span>

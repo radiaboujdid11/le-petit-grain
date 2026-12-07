@@ -63,7 +63,7 @@ PRODUCTS = [
      6, None, "VG"),
     ("bakery", "pain-campagne", "Pain de campagne", "Country loaf",
      "Farine de seigle et longue fermentation.", "Rye flour and slow fermentation.",
-     22, None, "VG"),
+     22, "/images/products/pain-campagne.webp", "VG"),
     ("bakery", "msemen", "Msemen", "Msemen",
      "Crêpe feuilletée marocaine, beurre et miel.", "Flaky Moroccan flatbread, butter and honey.",
      8, None, "VG"),

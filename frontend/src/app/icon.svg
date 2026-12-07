@@ -1,10 +1,10 @@
-<!-- Favicon (icône de l'onglet). Même dessin que BeanIcon.tsx, mais en couleurs fixes :
-     un fichier .svg utilisé comme favicon ne connaît pas la couleur du texte de la page.
-     Fond Dark Cocoa rond pour rester lisible sur les onglets clairs comme sombres. -->
+<!-- Favicon (icône de l'onglet) : le grain du logo, PLEIN pour rester lisible à 16 px.
+     Couleurs fixes (un favicon ne connaît pas la couleur du texte de la page) :
+     carré arrondi Dark Cocoa, grain Golden Cream, fente Dark Cocoa. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <circle cx="24" cy="24" r="24" fill="#211710" />
-  <g transform="rotate(30 24 24)" fill="none" stroke="#D7B98D" stroke-width="2.5" stroke-linecap="round">
-    <ellipse cx="24" cy="24" rx="12" ry="17.5" />
-    <path d="M24 8 C 16.5 17, 31.5 31, 24 40" />
+  <rect width="48" height="48" rx="11" fill="#211710" />
+  <g transform="rotate(30 24 24)">
+    <ellipse cx="24" cy="24" rx="12.5" ry="18" fill="#D7B98D" />
+    <path d="M24 7.5 C 16.5 17, 31.5 31, 24 40.5" fill="none" stroke="#211710" stroke-width="3.5" stroke-linecap="round" />
   </g>
 </svg>
